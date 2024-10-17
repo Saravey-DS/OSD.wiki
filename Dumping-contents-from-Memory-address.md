@@ -2,49 +2,42 @@ Contents in a memory address can be dumped in windbg using dd,db,da,dp,dc comman
 
 Let's do this with the below program that allocates memory for integer and character pointer, write it to the memory and finally free the memory.
 
-`
-#include <stdio.h>
-#include <stdlib.h>
 
-int main()
-{
-	printf("Welcome to Memory Demo\n");
-	int* imem;
-	char* cmem;
-	void* vmem;
-	imem = malloc(sizeof(int) * 10);
-	int i = 0;
+`#include <stdio.h>`
+`#include <stdlib.h>`
 
-	for (i = 0; i < 10; i++)
-	{
-		imem[i] = i+1;
-		printf("%d\n", imem[i]);
-		printf("%p\n", imem);
-	}
+`int main()`
+`{`
+	`printf("Welcome to Memory Demo\n");`
+	`int* imem;`
+	`char* cmem;`
+	`void* vmem;`
+	`imem = malloc(sizeof(int) * 10);`
+	`int i = 0;`
+	`for (i = 0; i < 10; i++)`
+	`{`
+		`imem[i] = i+1;`
+		`printf("%d\n", imem[i]);`
+		`printf("%p\n", imem);`
+	`}`
+	`for (i = 0; i < 10; i++)`
+	`{`
+		`printf("%d\n", imem[i]);`
+	`}`
+	`cmem = (char*)malloc(sizeof(char) * 10);		`
+	`for (i = 0; i < 10; i++)`
+	`{`
+		`cmem[i] = 's';`
+	`}	`
+	`i = 0;`
+	`for (i = 0; i < 10; i++)`
+	`{`
+		`printf("%c", *(cmem + i));`
+	`}`
+	`free(imem);`
+	`free(cmem);`
+`}`
 
-	for (i = 0; i < 10; i++)
-	{
-		printf("%d\n", imem[i]);
-	}
-
-	cmem = (char*)malloc(sizeof(char) * 10);
-		
-	for (i = 0; i < 10; i++)
-	{
-		cmem[i] = 's';
-	}
-	
-	i = 0;
-	for (i = 0; i < 10; i++)
-	{
-		printf("%c", *(cmem + i));
-	}
-
-	free(imem);
-	free(cmem);
-
-}
-`
 Opening this on Windbg to obtain the memory address
 
 0:000> dv
