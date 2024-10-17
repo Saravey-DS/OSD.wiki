@@ -63,15 +63,15 @@ db - dumps in bytes
 
 dd by default shows 128 bytes of memory , our address is pointing to integer which is 4 bytes so we used dd
 
-`0:000> dd 0000017e`ec90bde0`
-`0000017e`ec90bde0  **00000001 **00000002 00000003 00000004    ------> each block here is 4 byte and this alone line shows 16 bytes in little endian format`
-`0000017e`ec90bdf0  00000005 00000006 00000007 00000008`
-`0000017e`ec90be00  00000009 **0000000a** fdfdfdfd abababab`
-`0000017e`ec90be10  abababab abababab abababab feeefeee`
-`0000017e`ec90be20  00000000 00000000 00000000 00000000`
-`0000017e`ec90be30  feeefeee feeefeee 833559c0 0000cb59`
-`0000017e`ec90be40  ec90f880 0000017e ec90f630 0000017e`
-`0000017e`ec90be50  feeefeee feeefeee feeefeee feeefeee`
+0:000> dd 0000017e`ec90bde0
+0000017e`ec90bde0  **00000001 **00000002 00000003 00000004    ------> each block here is 4 byte and this alone line shows 16 bytes in little endian format
+0000017e`ec90bdf0  00000005 00000006 00000007 00000008
+0000017e`ec90be00  00000009 **0000000a** fdfdfdfd abababab
+0000017e`ec90be10  abababab abababab abababab feeefeee
+0000017e`ec90be20  00000000 00000000 00000000 00000000
+0000017e`ec90be30  feeefeee feeefeee 833559c0 0000cb59
+0000017e`ec90be40  ec90f880 0000017e ec90f630 0000017e
+0000017e`ec90be50  feeefeee feeefeee feeefeee feeefeee
 
 If you want to see at byte level use db
 
